@@ -6,8 +6,6 @@ A full-featured **Shopify Embedded App** & **Theme App Extension** for creating,
 
 ## Screenshots
 
-> Add or capture screenshots at `docs/screenshots/studio-home.png` and `docs/screenshots/analytics.png` to display them here.
-
 | Newsletter PopUp Studio (Home) | Subscriber Analytics |
 | --- | --- |
 | ![Newsletter PopUp Studio](docs/screenshots/studio-home.png) | ![Subscriber Analytics](docs/screenshots/analytics.png) |
