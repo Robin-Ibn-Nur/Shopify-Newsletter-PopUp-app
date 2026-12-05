@@ -49,5 +49,10 @@ api_version = "2026-10"
 [auth]
 redirect_urls = [ "https://shopify-newsletter-popup-app-production.up.railway.app/api/auth" ]
 
+[app_proxy]
+url = "https://shopify-newsletter-popup-app-production.up.railway.app/proxy"
+subpath = "newsletter-popup"
+prefix = "apps"
+
 [build]
 automatically_update_urls_on_dev = true

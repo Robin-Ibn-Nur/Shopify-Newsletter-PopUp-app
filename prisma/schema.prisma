@@ -32,3 +32,14 @@ model Session {
   refreshToken        String?
   refreshTokenExpires DateTime?
 }
+
+model Subscriber {
+  id           Int      @id @default(autoincrement())
+  shop         String
+  email        String
+  discountCode String?
+  createdAt    DateTime @default(now())
+
+  @@unique([shop, email])
+  @@index([shop, createdAt])
+}

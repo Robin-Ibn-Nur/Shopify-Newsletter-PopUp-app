@@ -415,11 +415,23 @@
         body.append('contact[tags]', 'newsletter');
         body.append('contact[email]', email);
 
-        fetch('/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: body.toString(),
-        }).finally(function () {
+        var proxyBody = JSON.stringify({
+          email: email,
+          discountCode: {{ discount_code | json }}
+        });
+
+        Promise.allSettled([
+          fetch('/apps/newsletter-popup/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: proxyBody,
+          }),
+          fetch('/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString(),
+          }),
+        ]).finally(function () {
           localStorage.setItem('np_popup_subscribed', '1');
           form.classList.add('np-hiding');
           setTimeout(function () {
