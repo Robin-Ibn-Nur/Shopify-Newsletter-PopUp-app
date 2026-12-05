@@ -2,7 +2,7 @@
 
 client_id = "2d4ab0891be9688a017ab2756a3d197f"
 name = "Newsletter PopUp"
-application_url = "https://shopify.dev/apps/default-app-home"
+application_url = "https://shopify-newsletter-popup-app-production.up.railway.app"
 embedded = true
 
 [access_scopes]
@@ -47,8 +47,7 @@ api_version = "2026-10"
   query_filter = "product.status:'ACTIVE'"
 
 [auth]
-redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
+redirect_urls = [ "https://shopify-newsletter-popup-app-production.up.railway.app/api/auth" ]
 
 [build]
-include_config_on_deploy = true
 automatically_update_urls_on_dev = true
