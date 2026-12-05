@@ -5,14 +5,14 @@ EXPOSE 3000
 
 WORKDIR /app
 
-ENV NODE_ENV=production
-
 COPY package.json package-lock.json* ./
 
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm install --no-audit --no-fund && npm cache clean --force
 
 COPY . .
 
-RUN npm run build
+RUN npx prisma generate && npm run build && npm prune --omit=dev
+
+ENV NODE_ENV=production
 
 CMD ["npm", "run", "docker-start"]
